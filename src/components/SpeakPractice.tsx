@@ -317,7 +317,7 @@ export function SpeakPractice({ prompt, word, practice, notice, noticeTestId, li
         )}
         {isRecording && (
           <p role="status" className="text-center text-xs font-semibold text-rose-700">
-            {state.prompt.kind === 'word' ? `Say “${word}” out loud...` : 'Read the sentence aloud...'}
+            {state.prompt.kind === 'word' ? `Say “${word}” out loud...` : 'Read the Quick Phrase aloud at a steady pace.'}
           </p>
         )}
         {isChecking && <p role="status" className="text-center text-xs font-semibold text-amber-800">Scoring pronunciation...</p>}

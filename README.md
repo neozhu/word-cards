@@ -52,7 +52,7 @@ server-side proxy for pronunciation.
 
 ### Speak pronunciation practice
 
-The card front scores the word and the back scores the story sentence using
+The card front scores the word and the back scores the Quick Phrase using
 [OpenPronounce API](https://github.com/neozhu/openpronounce-api). Scores below
 80 prompt another try, scores from 80 to below 85 are good, and scores of 85
 or higher are great. If OpenPronounce cannot reliably score a recording, the

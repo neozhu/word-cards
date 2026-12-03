@@ -14,6 +14,7 @@ import {
 import { Sparkles, Star, Volume2 } from 'lucide-react';
 import { CATEGORIES, VocabCard } from '../data/vocabData';
 import { getSpellableLetters, stepSpellingProgress } from '../utils/deckLogic';
+import { getPhraseReadingTiming } from '../utils/phraseReadingTiming';
 import { soundEngine } from '../utils/soundEngine';
 import { EmojiIcon } from './EmojiIcon';
 import { BurstItem, ParticleBurst } from './ParticleBurst';
@@ -176,6 +177,8 @@ function FlashcardItem({
   }, [isFlipped, isPresent]);
 
   const effectiveFlipped = isPresent ? isFlipped : lockedFlipped;
+  const isPreparingQuickPhrase = isPresent && isFlipped && speech.state.kind === 'preparing';
+  const isRecordingQuickPhrase = isPresent && isFlipped && speech.state.kind === 'recording';
 
   useLayoutEffect(() => {
     if (isPresent) stopListen();
@@ -632,7 +635,20 @@ function FlashcardItem({
               className="mt-1 font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight"
               data-testid={isPresent ? 'card-phrase-back' : undefined}
             >
-              “{card.phrase}”
+              “{getPhraseReadingTiming(card.phrase).map(({ text, startMs, durationMs }, index) => (
+                <span
+                  key={index}
+                  className={`transition-colors duration-0 ease-out motion-reduce:transition-none ${
+                    isRecordingQuickPhrase || (isPreparingQuickPhrase && index === 0) ? 'text-rose-700' : ''
+                  }`}
+                  style={isRecordingQuickPhrase ? {
+                    transitionDuration: `${durationMs}ms`,
+                    transitionDelay: `${startMs}ms`,
+                  } : undefined}
+                >
+                  {text}
+                </span>
+              ))}”
             </h3>
 
             {/* Interactive Sequential Spelling Game */}
@@ -746,7 +762,7 @@ function FlashcardItem({
           </div>
 
           <SpeakPractice
-            prompt={{ kind: 'sentence', text: card.sentence }}
+            prompt={{ kind: 'sentence', text: card.phrase }}
             word={card.word}
             practice={speech}
             notice={pronounceNotice}
